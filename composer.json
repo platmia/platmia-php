@@ -1,0 +1,28 @@
+{
+    "name": "platmia/platmia-php",
+    "description": "SDK oficial de la API de Platmia: cobra en terminales de pago (POS) con una sola integración.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://platmia.com/docs",
+    "support": {
+        "docs": "https://platmia.com/docs",
+        "source": "https://github.com/platmia/platmia-php"
+    },
+    "keywords": ["platmia", "pos", "terminal", "pagos", "mercado pago", "getnet", "bci pagos"],
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "2.1.33"
+    },
+    "autoload": {
+        "psr-4": {
+            "Platmia\\": ["src/", "generated/"]
+        }
+    },
+    "scripts": {
+        "test": ["php tests/conformance.php", "php tests/client.php", "phpstan analyse --no-progress --memory-limit=1G"]
+    }
+}

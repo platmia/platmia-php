@@ -1,0 +1,7 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - generated
+        # How an integrator's code reads with the SDK's types: analysed, never run
+        - tests/usage.php
