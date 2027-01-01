@@ -283,6 +283,7 @@ namespace Platmia;
  *   ending_before?: string,
  *   from?: string,
  *   to?: string,
+ *   released_on?: string,
  *   type?: 'charge'|'refund'|'cashback'|'payout'|'expense'|'dispute',
  *   channel?: 'in_person'|'online'|'marketplace',
  *   source?: 'platmia'|'provider_api',

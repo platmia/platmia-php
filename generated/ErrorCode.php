@@ -48,7 +48,7 @@ final class ErrorCode
     public const INVALID_APP_CREDENTIALS = 'invalid_app_credentials';
 
     /**
-     * El rango de días no es válido: envía `from` y `to` como `AAAA-MM-DD`, con `from` anterior o igual a `to`. Un rango abarca hasta 366 días.
+     * El día o el rango de días no es válido: envía cada día como `AAAA-MM-DD`, y `from` junto con `to`, anterior o igual a él. Un rango abarca hasta 366 días.
      */
     public const INVALID_DATE_RANGE = 'invalid_date_range';
 
@@ -121,7 +121,7 @@ final class ErrorCode
         self::INVALID_AMOUNT => 'El monto no es válido: el terminal no lo acepta o, en un reembolso, no es un número entero mayor que cero.',
         self::INVALID_APP => 'La integración con el proveedor del terminal no está configurada o está deshabilitada en tu cuenta. Revísala en Integraciones, en el panel de Platmia.',
         self::INVALID_APP_CREDENTIALS => 'El proveedor del terminal rechazó las credenciales de la integración. Revísalas y compruébalas en Integraciones, en el panel de Platmia.',
-        self::INVALID_DATE_RANGE => 'El rango de días no es válido: envía `from` y `to` como `AAAA-MM-DD`, con `from` anterior o igual a `to`. Un rango abarca hasta 366 días.',
+        self::INVALID_DATE_RANGE => 'El día o el rango de días no es válido: envía cada día como `AAAA-MM-DD`, y `from` junto con `to`, anterior o igual a él. Un rango abarca hasta 366 días.',
         self::INVALID_GROUP_BY => 'El valor de `group_by` no es uno de los que acepta el resumen.',
         self::INVALID_IDEMPOTENCY_KEY => 'La `Idempotency-Key` supera los 100 caracteres.',
         self::INVALID_STATE => 'El pago no está en un estado que permita esta acción. Por ejemplo: cancelar un pago que ya terminó, o reembolsar uno que no fue aprobado o que ya se devolvió por completo.',

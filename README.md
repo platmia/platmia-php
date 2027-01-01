@@ -142,6 +142,10 @@ foreach ($close['data'] as $day) {
     }
 }
 
+// Los cobros que tu proveedor liberó un día, sin importar cuándo se cobraron
+$released = $platmia->movements->list(['type' => 'charge', 'released_on' => '2026-12-31']);
+echo count($released['data']), $released['has_more'] ? ' y más' : '', PHP_EOL;
+
 // Los cobros que no pagaron la comisión de tus tarifas
 foreach ($platmia->movements->iterate(['type' => 'charge', 'fee_check' => 'differs']) as $movement) {
     echo $movement['id'], ' ', $movement['fee_amount'], ' ', $movement['fee_expected_amount'], PHP_EOL;
