@@ -143,10 +143,103 @@ namespace Platmia;
  *   expand?: list<string>,
  *   exclude?: list<string>,
  * }
- * @phpstan-type WebhookEvent array{
+ * @phpstan-type Movement array{
+ *   id: string,
+ *   object: 'movement',
+ *   account_id: string,
+ *   amount: int,
+ *   channel: 'in_person'|'online'|'marketplace'|null,
+ *   currency: string,
+ *   dispute_status: 'mediation'|'chargeback_open'|'chargeback_withheld'|'chargeback_returned'|null,
+ *   fee_amount: int|null,
+ *   fee_details: MovementFeeDetails|null,
+ *   fee_expected_amount: int|null,
+ *   livemode: bool,
+ *   merchant_reference: string|null,
+ *   net_amount: int|null,
+ *   occurred_at: string,
+ *   payment_id: string|null,
+ *   payment_method: PaymentMethod|null,
+ *   provider: string|null,
+ *   provider_payment_id: string|null,
+ *   provider_payout_id: string|null,
+ *   provider_pos_id: string|null,
+ *   provider_refund_id: string|null,
+ *   provider_store_id: string|null,
+ *   provider_updated_at: string|null,
+ *   refund_id: string|null,
+ *   release_date: string|null,
+ *   release_status: 'pending'|'released'|null,
+ *   source: 'platmia'|'provider_api',
+ *   type: 'charge'|'refund'|'cashback'|'payout'|'expense'|'dispute',
+ *   created_at: string,
+ *   updated_at: string,
+ *   payment?: Payment,
+ *   refund?: Refund,
+ * }
+ * @phpstan-type MovementSummary array{
+ *   object: 'movement_summary',
+ *   from: string,
+ *   to: string,
+ *   group_by: string|null,
+ *   data: list<MovementSummaryData>,
+ * }
+ * @phpstan-type MovementReleaseCalendar array{
+ *   object: 'movement_release_calendar',
+ *   data: list<MovementReleaseCalendarData>,
+ * }
+ * @phpstan-type MovementBalance array{
+ *   object: 'movement_balance',
+ *   data: list<MovementBalanceData>,
+ * }
+ * @phpstan-type MovementDailyClose array{
+ *   object: 'movement_daily_close',
+ *   from: string,
+ *   to: string,
+ *   data: list<MovementDailyCloseData>,
+ * }
+ * @phpstan-type FeeRate array{
+ *   id: string,
+ *   object: 'fee_rate',
+ *   account_id: string,
+ *   channel: 'in_person'|'online'|null,
+ *   funding: string|null,
+ *   installments: int|null,
+ *   kind: 'processing'|'financing',
+ *   provider: string,
+ *   rate: float|int,
+ *   starts_on: string,
+ *   created_at: string,
+ *   updated_at: string,
+ * }
+ * @phpstan-type FeeRateCreate array{
+ *   provider: string,
+ *   kind: 'processing'|'financing',
+ *   channel?: 'in_person'|'online'|null,
+ *   funding?: string|null,
+ *   installments?: int|null,
+ *   rate: float|int,
+ *   starts_on: string,
+ * }
+ * @phpstan-type FeeRateProposal array{
+ *   object: 'fee_rate_proposal',
+ *   from: string,
+ *   to: string,
+ *   data: list<FeeRateProposalData>,
+ * }
+ * @phpstan-type FeeRateUpdate array{
+ *   rate?: float|int,
+ *   starts_on?: string,
+ * }
+ * @phpstan-type PaymentWebhookEvent array{
  *   id: string,
  *   event: string,
  *   data: Payment,
+ * }
+ * @phpstan-type RefundWebhookEvent array{
+ *   id: string,
+ *   event: string,
+ *   data: Refund,
  * }
  * @phpstan-type TerminalListParams array{
  *   limit?: int,
@@ -184,10 +277,126 @@ namespace Platmia;
  *   expand?: list<string>,
  *   exclude?: list<string>,
  * }
+ * @phpstan-type MovementListParams array{
+ *   limit?: int,
+ *   starting_after?: string,
+ *   ending_before?: string,
+ *   from?: string,
+ *   to?: string,
+ *   type?: 'charge'|'refund'|'cashback'|'payout'|'expense'|'dispute',
+ *   channel?: 'in_person'|'online'|'marketplace',
+ *   source?: 'platmia'|'provider_api',
+ *   fee_check?: 'differs'|'unchecked',
+ *   expand?: list<string>,
+ *   exclude?: list<string>,
+ * }
+ * @phpstan-type MovementSummaryParams array{
+ *   from: string,
+ *   to: string,
+ *   group_by?: 'day'|'channel'|'source',
+ * }
+ * @phpstan-type MovementDailyCloseParams array{
+ *   from: string,
+ *   to: string,
+ * }
+ * @phpstan-type MovementGetParams array{
+ *   expand?: list<string>,
+ *   exclude?: list<string>,
+ * }
+ * @phpstan-type FeeRateListParams array{
+ *   limit?: int,
+ *   starting_after?: string,
+ *   ending_before?: string,
+ *   exclude?: list<string>,
+ * }
+ * @phpstan-type FeeRateGetParams array{
+ *   exclude?: list<string>,
+ * }
  * @phpstan-type TerminalServiceConfig array{
  *   test_mode?: bool,
  *   branch_id?: string,
  *   serial_number?: string,
+ * }
+ * @phpstan-type MovementFeeDetails array{
+ *   processing?: int,
+ *   financing?: int,
+ *   marketplace?: int,
+ *   other?: int,
+ * }
+ * @phpstan-type MovementSummaryData array{
+ *   key: string|null,
+ *   currency: string,
+ *   charge_count: int,
+ *   charge_amount: int,
+ *   refund_count: int,
+ *   refund_amount: int,
+ *   refund_fee_amount: int,
+ *   cashback_count: int,
+ *   cashback_amount: int,
+ *   completed_count: int,
+ *   completed_amount: int,
+ *   fee_amount: int,
+ *   processing_fee_amount: int,
+ *   financing_fee_amount: int,
+ *   marketplace_fee_amount: int,
+ *   other_fee_amount: int,
+ *   fee_checked_count: int,
+ *   fee_overcharged_count: int,
+ *   fee_overcharged_amount: int,
+ *   fee_undercharged_count: int,
+ *   fee_undercharged_amount: int,
+ *   fee_unchecked_count: int,
+ *   net_amount: int,
+ *   pending_release_amount: int,
+ *   disputed_count: int,
+ *   disputed_amount: int,
+ * }
+ * @phpstan-type MovementReleaseCalendarData array{
+ *   date: string,
+ *   provider: string,
+ *   currency: string,
+ *   charge_count: int,
+ *   net_amount: int,
+ *   overdue: bool,
+ * }
+ * @phpstan-type MovementBalanceData array{
+ *   provider: string,
+ *   currency: string,
+ *   date: string,
+ *   balance_amount: int,
+ *   dispute_held_amount: int,
+ *   payout_held_amount: int,
+ * }
+ * @phpstan-type MovementDailyCloseData array{
+ *   date: string,
+ *   provider: string,
+ *   currency: string,
+ *   charge_count: int,
+ *   charge_net_amount: int,
+ *   refund_count: int,
+ *   refund_net_amount: int,
+ *   cashback_net_amount: int,
+ *   net_amount: int,
+ *   payout_count: int,
+ *   payout_amount: int,
+ *   expense_amount: int,
+ *   dispute_amount: int,
+ *   balance_amount: int|null,
+ *   payout_reserve_amount: int,
+ *   dispute_reserve_amount: int,
+ *   expected_balance_amount: int|null,
+ *   balance_difference_amount: int|null,
+ *   balance_differs: bool,
+ * }
+ * @phpstan-type FeeRateProposalData array{
+ *   kind: 'processing'|'financing',
+ *   provider: string,
+ *   channel: 'in_person'|'online'|null,
+ *   funding: string|null,
+ *   installments: int|null,
+ *   rate: float|int,
+ *   charge_count: int,
+ *   total_count: int,
  * }
  * @phpstan-type TerminalList array{
  *   object: 'list',
@@ -209,6 +418,20 @@ namespace Platmia;
  *   previous_cursor: string|null,
  *   next_cursor: string|null,
  *   data: list<Refund>,
+ * }
+ * @phpstan-type MovementList array{
+ *   object: 'list',
+ *   has_more: bool,
+ *   previous_cursor: string|null,
+ *   next_cursor: string|null,
+ *   data: list<Movement>,
+ * }
+ * @phpstan-type FeeRateList array{
+ *   object: 'list',
+ *   has_more: bool,
+ *   previous_cursor: string|null,
+ *   next_cursor: string|null,
+ *   data: list<FeeRate>,
  * }
  */
 final class Types

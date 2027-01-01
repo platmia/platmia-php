@@ -60,7 +60,7 @@ function ask(string $url, mixed $body = null): array
  */
 function makeCall(Client $client, array $call): mixed
 {
-    $resource = $client->{$call['resource']};
+    $resource = $client->{toCamelCase($call['resource'])};
     $method = new \ReflectionMethod($resource, toCamelCase($call['method']));
     $arguments = [];
     foreach ($method->getParameters() as $position => $parameter) {

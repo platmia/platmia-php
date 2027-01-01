@@ -13,7 +13,12 @@ use Platmia\Exception\SignatureVerificationException;
 /**
  * Los webhooks que Platmia envía a tu `notification_url`.
  *
- * @phpstan-import-type WebhookEvent from Types
+ * El evento es de un pago (`payment.<estado>`) o de un reembolso (`refund.<estado>`): `data.object` dice
+ * cuál de los dos trae.
+ *
+ * @phpstan-import-type PaymentWebhookEvent from Types
+ * @phpstan-import-type RefundWebhookEvent from Types
+ * @phpstan-type WebhookEvent PaymentWebhookEvent|RefundWebhookEvent
  */
 final class Webhooks
 {

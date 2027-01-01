@@ -28,6 +28,11 @@ final class ErrorCode
     public const AMOUNT_ABOVE_REMAINING = 'amount_above_remaining';
 
     /**
+     * Ya tienes una tarifa para los mismos cobros que empieza ese día. Cámbiala, o crea la nueva con otro `starts_on`.
+     */
+    public const FEE_RATE_ALREADY_EXISTS = 'fee_rate_already_exists';
+
+    /**
      * El monto no es válido: el terminal no lo acepta o, en un reembolso, no es un número entero mayor que cero.
      */
     public const INVALID_AMOUNT = 'invalid_amount';
@@ -41,6 +46,16 @@ final class ErrorCode
      * El proveedor del terminal rechazó las credenciales de la integración. Revísalas y compruébalas en Integraciones, en el panel de Platmia.
      */
     public const INVALID_APP_CREDENTIALS = 'invalid_app_credentials';
+
+    /**
+     * El rango de días no es válido: envía `from` y `to` como `AAAA-MM-DD`, con `from` anterior o igual a `to`. Un rango abarca hasta 366 días.
+     */
+    public const INVALID_DATE_RANGE = 'invalid_date_range';
+
+    /**
+     * El valor de `group_by` no es uno de los que acepta el resumen.
+     */
+    public const INVALID_GROUP_BY = 'invalid_group_by';
 
     /**
      * La `Idempotency-Key` supera los 100 caracteres.
@@ -93,7 +108,7 @@ final class ErrorCode
     public const UNABLE_TO_PAIR_TERMINAL = 'unable_to_pair_terminal';
 
     /**
-     * El reembolso no se completó. El intento queda entre los reembolsos del pago: en `failed`, con su motivo, cuando el dinero no se devolvió, o en `pending` mientras su resultado no se conoce. Consúltalo antes de reintentar.
+     * El reembolso no se completó. El intento queda entre los reembolsos del pago con su estado y, si falló, su motivo. Consúltalo antes de reintentar.
      */
     public const UNABLE_TO_REFUND_EXTERNAL_PAYMENT_ORDER = 'unable_to_refund_external_payment_order';
 
@@ -102,9 +117,12 @@ final class ErrorCode
         self::UNAUTHORIZED => 'Falta la API Key o no es válida.',
         self::NOT_FOUND => 'El objeto no existe o no pertenece a tu cuenta.',
         self::AMOUNT_ABOVE_REMAINING => 'El monto supera lo que queda por reembolsar del pago.',
+        self::FEE_RATE_ALREADY_EXISTS => 'Ya tienes una tarifa para los mismos cobros que empieza ese día. Cámbiala, o crea la nueva con otro `starts_on`.',
         self::INVALID_AMOUNT => 'El monto no es válido: el terminal no lo acepta o, en un reembolso, no es un número entero mayor que cero.',
         self::INVALID_APP => 'La integración con el proveedor del terminal no está configurada o está deshabilitada en tu cuenta. Revísala en Integraciones, en el panel de Platmia.',
         self::INVALID_APP_CREDENTIALS => 'El proveedor del terminal rechazó las credenciales de la integración. Revísalas y compruébalas en Integraciones, en el panel de Platmia.',
+        self::INVALID_DATE_RANGE => 'El rango de días no es válido: envía `from` y `to` como `AAAA-MM-DD`, con `from` anterior o igual a `to`. Un rango abarca hasta 366 días.',
+        self::INVALID_GROUP_BY => 'El valor de `group_by` no es uno de los que acepta el resumen.',
         self::INVALID_IDEMPOTENCY_KEY => 'La `Idempotency-Key` supera los 100 caracteres.',
         self::INVALID_STATE => 'El pago no está en un estado que permita esta acción. Por ejemplo: cancelar un pago que ya terminó, o reembolsar uno que no fue aprobado o que ya se devolvió por completo.',
         self::INVALID_TERMINAL_TYPE => 'El proveedor del terminal no permite esta acción. Por ejemplo: cancelar un pago en Getnet o Bci Pagos, o vincular un terminal que no es de Bci Pagos.',
@@ -115,7 +133,7 @@ final class ErrorCode
         self::TERMINAL_PAIRING_REQUIRED => 'El número de serie de un terminal Bci Pagos sólo se asigna al vincularlo con el código que muestra el equipo.',
         self::UNABLE_TO_CANCEL_EXTERNAL_PAYMENT_ORDER => 'El proveedor no pudo cancelar el pago. Consúltalo: puede que el cliente ya haya pagado.',
         self::UNABLE_TO_PAIR_TERMINAL => 'Bci Pagos rechazó el código de vinculación. Genera uno nuevo en el terminal e intenta otra vez.',
-        self::UNABLE_TO_REFUND_EXTERNAL_PAYMENT_ORDER => 'El reembolso no se completó. El intento queda entre los reembolsos del pago: en `failed`, con su motivo, cuando el dinero no se devolvió, o en `pending` mientras su resultado no se conoce. Consúltalo antes de reintentar.',
+        self::UNABLE_TO_REFUND_EXTERNAL_PAYMENT_ORDER => 'El reembolso no se completó. El intento queda entre los reembolsos del pago con su estado y, si falló, su motivo. Consúltalo antes de reintentar.',
     ];
 
     /**

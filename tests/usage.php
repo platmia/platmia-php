@@ -71,6 +71,25 @@ final class Usage
         return $refunds;
     }
 
+    /**
+     * @return list<string>
+     */
+    public function daysToReview(): array
+    {
+        $rate = $this->platmia->feeRates->create(['provider' => 'mercadopago', 'kind' => 'processing', 'rate' => 2.37, 'starts_on' => '2026-10-01']);
+        $this->platmia->feeRates->update($rate['id'], ['rate' => 2.5]);
+        $net = array_sum(array_column($this->platmia->movements->summary(['from' => '2026-12-01', 'to' => '2026-12-31'])['data'], 'net_amount'));
+
+        $days = [];
+        foreach ($this->platmia->movements->dailyClose(['from' => '2026-12-01', 'to' => '2026-12-31'])['data'] as $day) {
+            if ($day['balance_differs'] && $net > 0) {
+                $days[] = $day['date'];
+            }
+        }
+
+        return $days;
+    }
+
     public function terminal(): string
     {
         $terminal = $this->platmia->terminals->create(['type' => 'simulated', 'description' => 'Caja 1']);
@@ -83,7 +102,10 @@ final class Usage
     {
         $event = Webhooks::constructEvent($payload, $header, 'whsec_1', tolerance: 60);
 
-        return $event['event'] === 'payment.payment_authorized' ? $event['data']['id'] : $this->platmia->webhooks::constructEvent($payload, $header, 'whsec_1')['id'];
+        // `data.object` tells a payment's event from a refund's
+        $refunded = $event['data']['object'] === 'refund' ? $event['data']['amount'] : $event['data']['amount_refunded'];
+
+        return $refunded > 0 ? $event['data']['id'] : $this->platmia->webhooks::constructEvent($payload, $header, 'whsec_1')['id'];
     }
 
     /**
