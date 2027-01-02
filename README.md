@@ -142,6 +142,13 @@ foreach ($close['data'] as $day) {
     }
 }
 
+// Lo que abonó a tu banco, día por día, un proveedor que abona directo
+foreach ($close['data'] as $day) {
+    if ($day['direct_deposit']) {
+        echo $day['date'], ' ', $day['net_amount'], PHP_EOL;
+    }
+}
+
 // Los cobros que tu proveedor liberó un día, sin importar cuándo se cobraron
 $released = $platmia->movements->list(['type' => 'charge', 'released_on' => '2026-12-31']);
 echo count($released['data']), $released['has_more'] ? ' y más' : '', PHP_EOL;

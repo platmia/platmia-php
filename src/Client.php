@@ -18,7 +18,7 @@ use Platmia\Exception\ResponseException;
  */
 final class Client extends Resources
 {
-    public const VERSION = '0.5.0';
+    public const VERSION = '0.6.0';
 
     private const DEFAULT_BASE_URL = 'https://api.platmia.com';
     private const DEFAULT_TIMEOUT_SECONDS = 30.0;

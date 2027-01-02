@@ -388,6 +388,7 @@ namespace Platmia;
  *   expected_balance_amount: int|null,
  *   balance_difference_amount: int|null,
  *   balance_differs: bool,
+ *   direct_deposit: bool,
  * }
  * @phpstan-type FeeRateProposalData array{
  *   kind: 'processing'|'financing',
