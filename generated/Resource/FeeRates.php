@@ -73,7 +73,9 @@ class FeeRates extends ApiResource
      *
      * Registra una tarifa que acordaste con un proveedor. Desde ese momento, cada cobro al que aplica lleva en `fee_expected_amount` la comisión que debió pagar, también los cobros anteriores desde `starts_on`.
      *
-     * Una tarifa `processing` puede decir a qué cobros aplica con `channel` y `funding`; una `financing`, con `installments`. Lo que dejas vacío vale para cualquiera, y para un cobro rige la tarifa que más dice de él.
+     * Una tarifa `processing` puede decir a qué cobros aplica con `channel`, `funding`, `brand` y `provider_store_id`; una `financing`, con `installments`. Lo que dejas vacío vale para cualquiera, y para un cobro rige la tarifa que más dice de él.
+     *
+     * La comisión es el porcentaje (`rate`) del monto del cobro y, si tu proveedor cobra además un monto fijo por venta, ese monto (`fixed_amount`). Ambos con IVA incluido: una tarifa acordada sin IVA se registra con su IVA, y 0,75 % + IVA es `0.8925`.
      *
      * Cuando tu proveedor cambia una tarifa, crea otra con su nuevo `starts_on`: la anterior sigue valiendo para los cobros de antes.
      *
@@ -103,7 +105,7 @@ class FeeRates extends ApiResource
     /**
      * Proponer tarifas
      *
-     * Las tarifas que tus cobros de los últimos 30 días parecen pagar: para cada grupo de cobros que puede tener su tarifa, la que pagó la mayoría. Úsala como punto de partida y confírmala contra lo que acordaste con tu proveedor antes de crear cada tarifa.
+     * Las tarifas que tus cobros de los últimos 30 días parecen pagar: para cada grupo de cobros que puede tener su tarifa, el porcentaje y el monto fijo que pagó la mayoría. Úsala como punto de partida y confírmala contra lo que acordaste con tu proveedor antes de crear cada tarifa.
      *
      * @param float|null $timeout Cuánto esperar la respuesta, en segundos.
      * @param int|null $maxRetries Cuántas veces reintentar la solicitud.
@@ -154,7 +156,7 @@ class FeeRates extends ApiResource
     /**
      * Actualizar una tarifa
      *
-     * Corrige el porcentaje de una tarifa o el día desde el que aplica. La comisión esperada de tus cobros se vuelve a calcular. Para otros cobros (otro canal, otro tipo de tarjeta, otro número de cuotas), crea otra tarifa.
+     * Corrige el porcentaje de una tarifa, su monto fijo o el día desde el que aplica. La comisión esperada de tus cobros se vuelve a calcular. Para otros cobros (otro canal, otra tarjeta, otro código de comercio, otro número de cuotas), crea otra tarifa.
      *
      * Códigos de error: `fee_rate_already_exists`.
      *

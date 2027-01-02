@@ -157,6 +157,18 @@ echo count($released['data']), $released['has_more'] ? ' y más' : '', PHP_EOL;
 foreach ($platmia->movements->iterate(['type' => 'charge', 'fee_check' => 'differs']) as $movement) {
     echo $movement['id'], ' ', $movement['fee_amount'], ' ', $movement['fee_expected_amount'], PHP_EOL;
 }
+
+// Una tarifa para una marca de tarjeta en uno de tus códigos de comercio: un porcentaje más un monto fijo por cobro
+$platmia->feeRates->create([
+    'provider' => 'getnet',
+    'kind' => 'processing',
+    'funding' => 'credit',
+    'brand' => 'visa',
+    'provider_store_id' => '12345678',
+    'rate' => 0.94,
+    'fixed_amount' => 100,
+    'starts_on' => '2026-12-01',
+]);
 ```
 
 ## Errores

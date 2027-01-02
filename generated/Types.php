@@ -204,10 +204,13 @@ namespace Platmia;
  *   account_id: string,
  *   channel: 'in_person'|'online'|null,
  *   funding: string|null,
+ *   brand: string|null,
+ *   provider_store_id: string|null,
  *   installments: int|null,
  *   kind: 'processing'|'financing',
  *   provider: string,
  *   rate: float|int,
+ *   fixed_amount: int,
  *   starts_on: string,
  *   created_at: string,
  *   updated_at: string,
@@ -217,8 +220,11 @@ namespace Platmia;
  *   kind: 'processing'|'financing',
  *   channel?: 'in_person'|'online'|null,
  *   funding?: string|null,
+ *   brand?: string|null,
+ *   provider_store_id?: string|null,
  *   installments?: int|null,
  *   rate: float|int,
+ *   fixed_amount?: int,
  *   starts_on: string,
  * }
  * @phpstan-type FeeRateProposal array{
@@ -229,6 +235,7 @@ namespace Platmia;
  * }
  * @phpstan-type FeeRateUpdate array{
  *   rate?: float|int,
+ *   fixed_amount?: int,
  *   starts_on?: string,
  * }
  * @phpstan-type PaymentWebhookEvent array{
@@ -395,8 +402,11 @@ namespace Platmia;
  *   provider: string,
  *   channel: 'in_person'|'online'|null,
  *   funding: string|null,
+ *   brand: string|null,
+ *   provider_store_id: string|null,
  *   installments: int|null,
  *   rate: float|int,
+ *   fixed_amount: int,
  *   charge_count: int,
  *   total_count: int,
  * }
